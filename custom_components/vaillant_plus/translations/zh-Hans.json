@@ -219,7 +219,20 @@
             },
             "wifi_rssi": {
                 "name": "Wi-Fi 信号强度"
-            }
+            },
+            "time_slot_type": {"name": "时间段类型"},
+            "ch_current_slot": {"name": "采暖当前时间段"},
+            "dhw_current_slot": {"name": "热水当前时间段"},
+            "dhw_function": {"name": "热水功能"},
+            "ch_maximum_timeslots": {"name": "采暖最大时间段数"},
+            "dhw_maximum_timeslots": {"name": "热水最大时间段数"},
+            "legacy_water_pressure": {"name": "供暖水压（旧版）"},
+            "reserved_data2": {"name": "保留数据 2"},
+            "reserved_data3": {"name": "保留数据 3"},
+            "legacy_fault_list": {"name": "故障列表（旧版）"},
+            "legacy_maintenance": {"name": "维护（旧版）"},
+            "brand": {"name": "品牌"},
+            "dsn": {"name": "DSN"}
         },
         "binary_sensor": {
             "bmu_platform": {

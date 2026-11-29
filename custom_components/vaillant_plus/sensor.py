@@ -494,6 +494,59 @@ SENSOR_DESCRIPTIONS = (
         translation_key="gateway_fault_list_5",
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+    # Legacy eBUS attributes retained for installations that expose the
+    # original vSMART schedule/status payload.  Gateway diagnostics above use
+    # their upstream names and are intentionally not duplicated here.
+    SensorEntityDescription(
+        key="Time_slot_type", name="Time slot type", translation_key="time_slot_type"
+    ),
+    SensorEntityDescription(
+        key="Slot_current_CH", name="CH current slot", translation_key="ch_current_slot"
+    ),
+    SensorEntityDescription(
+        key="Slot_current_DHW",
+        name="DHW current slot",
+        translation_key="dhw_current_slot",
+    ),
+    SensorEntityDescription(
+        key="DHW_Function", name="DHW function", translation_key="dhw_function"
+    ),
+    SensorEntityDescription(
+        key="Max_NumBer_Of_Timeslots_CH",
+        name="CH maximum timeslots",
+        translation_key="ch_maximum_timeslots",
+    ),
+    SensorEntityDescription(
+        key="Max_NumBer_Of_Timeslots_DHW",
+        name="DHW maximum timeslots",
+        translation_key="dhw_maximum_timeslots",
+    ),
+    SensorEntityDescription(
+        key="reserved_data1",
+        name="Water pressure (legacy)",
+        device_class=SensorDeviceClass.PRESSURE,
+        native_unit_of_measurement=UnitOfPressure.BAR,
+        state_class=SensorStateClass.MEASUREMENT,
+        translation_key="legacy_water_pressure",
+    ),
+    SensorEntityDescription(
+        key="reserved_data2", name="Reserved data 2", translation_key="reserved_data2"
+    ),
+    SensorEntityDescription(
+        key="reserved_data3", name="Reserved data 3", translation_key="reserved_data3"
+    ),
+    SensorEntityDescription(
+        key="Fault_List",
+        name="Fault list (legacy)",
+        translation_key="legacy_fault_list",
+    ),
+    SensorEntityDescription(
+        key="Maintenance",
+        name="Maintenance (legacy)",
+        translation_key="legacy_maintenance",
+    ),
+    SensorEntityDescription(key="Brand", name="Brand", translation_key="brand"),
+    SensorEntityDescription(key="DSN", name="DSN", translation_key="dsn"),
 )
 
 
@@ -580,6 +633,15 @@ class VaillantSensorEntity(VaillantEntity, SensorEntity):
         value = data.get(self._attribute)
         if self.entity_description.device_class == SensorDeviceClass.TEMPERATURE:
             value = valid_temperature(value)
+        elif self.entity_description.key == "reserved_data1":
+            try:
+                value = (
+                    int(value, 16) / 10
+                    if isinstance(value, str)
+                    else float(value) / 10
+                )
+            except (TypeError, ValueError):
+                value = None
         elif self.entity_description.native_unit_of_measurement == PERCENTAGE:
             # Out-of-range values (such as 255) mean "not available"
             if (

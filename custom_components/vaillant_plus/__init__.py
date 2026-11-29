@@ -28,6 +28,7 @@ PLATFORMS: list[Platform] = [
     Platform.SENSOR,
     Platform.WATER_HEATER,
     Platform.NUMBER,
+    Platform.TEXT,
 ]
 
 # This integration can only be configured through the config flow (UI).

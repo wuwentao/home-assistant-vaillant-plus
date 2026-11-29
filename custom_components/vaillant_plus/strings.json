@@ -219,7 +219,20 @@
       },
       "wifi_rssi": {
         "name": "Wi-Fi RSSI"
-      }
+      },
+      "time_slot_type": {"name": "Time slot type"},
+      "ch_current_slot": {"name": "CH current slot"},
+      "dhw_current_slot": {"name": "DHW current slot"},
+      "dhw_function": {"name": "DHW function"},
+      "ch_maximum_timeslots": {"name": "CH maximum timeslots"},
+      "dhw_maximum_timeslots": {"name": "DHW maximum timeslots"},
+      "legacy_water_pressure": {"name": "Water pressure (legacy)"},
+      "reserved_data2": {"name": "Reserved data 2"},
+      "reserved_data3": {"name": "Reserved data 3"},
+      "legacy_fault_list": {"name": "Fault list (legacy)"},
+      "legacy_maintenance": {"name": "Maintenance (legacy)"},
+      "brand": {"name": "Brand"},
+      "dsn": {"name": "DSN"}
     },
     "binary_sensor": {
       "bmu_platform": {

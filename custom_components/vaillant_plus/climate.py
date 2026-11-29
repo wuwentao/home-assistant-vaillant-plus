@@ -35,7 +35,7 @@ BASE_FEATURES = (
     | ClimateEntityFeature.TURN_ON
     | ClimateEntityFeature.TURN_OFF
 )
-SUPPORTED_HVAC_MODES = [HVACMode.HEAT, HVACMode.OFF]
+SUPPORTED_HVAC_MODES = [HVACMode.HEAT, HVACMode.OFF, HVACMode.AUTO]
 SUPPORTED_PRESET_MODES = [PRESET_COMFORT]
 
 # `burn_status` while the burner fires for central heating: Vaillant status
@@ -167,11 +167,12 @@ class VaillantClimate(VaillantEntity, ClimateEntity):
         Return currently selected HVAC operation mode.
         """
 
-        # TODO whether support HVACMode.AUTO
         value = self._heating_enabled_value()
         if value is None:
             return None
         if value == 1:
+            if self.get_device_attr("Mode_Setting_CH") == "Auto":
+                return HVACMode.AUTO
             return HVACMode.HEAT
 
         return HVACMode.OFF
@@ -207,6 +208,12 @@ class VaillantClimate(VaillantEntity, ClimateEntity):
             await self.send_commands({
                 "Heating_Enable": True,
                 "Mode_Setting_CH": "Cruising",
+            })
+            self._mirror_heating_enable(True)
+        elif hvac_mode == HVACMode.AUTO:
+            await self.send_commands({
+                "Heating_Enable": True,
+                "Mode_Setting_CH": "Auto",
             })
             self._mirror_heating_enable(True)
 
