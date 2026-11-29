@@ -52,3 +52,12 @@ def test_reserved_pressure_is_converted(device_api_client):
     entity = VaillantSensorEntity(device_api_client, description)
     entity.update_from_latest_data({"reserved_data1": "2D"})
     assert entity.native_value == 4.5
+
+
+def test_legacy_tank_temperature_is_converted_from_fahrenheit(device_api_client):
+    description = next(
+        item for item in SENSOR_DESCRIPTIONS if item.key == "Tank_temperature"
+    )
+    entity = VaillantSensorEntity(device_api_client, description)
+    entity.update_from_latest_data({"Tank_temperature": 127.5})
+    assert entity.native_value == pytest.approx(53.0556)

@@ -631,7 +631,16 @@ class VaillantSensorEntity(VaillantEntity, SensorEntity):
             return
 
         value = data.get(self._attribute)
-        if self.entity_description.device_class == SensorDeviceClass.TEMPERATURE:
+        if self.entity_description.key == "Tank_temperature":
+            # The vSMART payload used by existing fork installations reports
+            # this particular value in Fahrenheit.  Keep the established
+            # entity semantics while upstream handles all other temperatures
+            # in Celsius.
+            try:
+                value = (float(value) - 32) * 5 / 9
+            except (TypeError, ValueError):
+                value = None
+        elif self.entity_description.device_class == SensorDeviceClass.TEMPERATURE:
             value = valid_temperature(value)
         elif self.entity_description.key == "reserved_data1":
             try:
